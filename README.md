@@ -45,6 +45,7 @@ My personal portfolio: a single-page website covering my experience, skills, pro
 │   ├── icons/                     Browser tab and home screen icons
 │   └── images/
 │       ├── profile.jpg            Portrait
+│       ├── avatar.jpg             Small face crop next to the name in the header
 │       └── og-image.jpg           Preview shown when the link is shared
 ├── .github/workflows/deploy.yml   Publishes the site
 ├── robots.txt, sitemap.xml        For search engines
@@ -122,7 +123,9 @@ The PDF is public, so remove anything private first, such as your date of birth 
 
 1. Replace `assets/images/profile.jpg`, keeping the same file name. A portrait at least 1000 pixels wide and under 300 KB works best. The dark theme fades the edges of the photo, so a dark background suits it.
 2. Update the `alt` text next to `profile.jpg` in `index.html`.
-3. Replace `assets/images/og-image.jpg` (1200 by 630 pixels), which still shows the old photo when the link is shared.
+3. Replace `assets/images/avatar.jpg` with a square crop of the face, 176 by 176 pixels.
+4. Replace the browser tab and home screen icons in `assets/icons/`: `favicon.png` (96 by 96 pixels) and `apple-touch-icon.png` (180 by 180 pixels).
+5. Replace `assets/images/og-image.jpg` (1200 by 630 pixels), which still shows the old photo when the link is shared.
 
 If the photo has different proportions, change its `width` and `height` in `index.html` and adjust `object-position` under "Hero" in `css/style.css`.
 
