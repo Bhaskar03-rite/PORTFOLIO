@@ -17,3 +17,6 @@ _site/
 .DS_Store
 .vscode/
 .idea/
+
+# The resume is not offered on the site.
+/assets/documents/

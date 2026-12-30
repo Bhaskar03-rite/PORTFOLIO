@@ -14,7 +14,6 @@ My personal portfolio: a single-page website covering my experience, skills, pro
 - A skills list that highlights the core stack, and what was used in each project
 - Live typing text in the hero, and sections whose text, buttons, icons and cards animate in on every visit
 - Certificates that open in a viewer when clicked
-- Resume within reach in the header, hero, contact section and footer
 - Project contributions that fold away, closed at first on phones
 - A clean black-on-white layout when the page is printed
 - Contact form that needs no server
@@ -42,7 +41,6 @@ My personal portfolio: a single-page website covering my experience, skills, pro
 │   ├── theme.js                   Applies the saved theme, and starts a refresh at the top
 │   └── script.js                  Menu, theme toggle, project details, illustrations, contact form
 ├── assets/
-│   ├── documents/resume.pdf       The file behind "Download Resume"
 │   ├── fonts/                     Instrument Sans and its license
 │   ├── icons/                     Browser tab and home screen icons
 │   └── images/
@@ -114,14 +112,6 @@ The workflow then deploys the new version by itself.
 
 ## Update the content
 
-### Resume
-
-1. Export your resume as a PDF.
-2. Replace `assets/documents/resume.pdf`, keeping the same file name.
-3. Commit and push.
-
-The PDF is public, so remove anything private first, such as your date of birth or home address. Git ignores Word files here, which keeps the original off GitHub.
-
 ### Photograph
 
 1. Replace `assets/images/profile.jpg`, keeping the same file name. A portrait at least 1000 pixels wide and under 300 KB works best. The dark theme fades the edges of the photo, so a dark background suits it.
@@ -175,4 +165,4 @@ To use another address, change it in `action`, in the two `mailto:` links and in
 
 ## License
 
-The source code is available under the [MIT License](LICENSE). My photograph, resume and personal details are not part of that license, so please replace them with your own if you reuse this project. Instrument Sans is licensed under the [SIL Open Font License](assets/fonts/OFL.txt).
+The source code is available under the [MIT License](LICENSE). My photograph, certificates and personal details are not part of that license, so please replace them with your own if you reuse this project. Instrument Sans is licensed under the [SIL Open Font License](assets/fonts/OFL.txt).

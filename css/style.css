@@ -372,7 +372,7 @@ button {
 
 /* 3D buttons: a lit face on a solid edge. --depth is the height of the edge.
    Hover raises the button, a click pushes it down, and a selected filter stays down. */
-:where(.btn, .nav__resume, .icon-btn, .filter button, .copy, .to-top) {
+:where(.btn, .icon-btn, .filter button, .copy, .to-top) {
   --depth: 4px;
   background: var(--face);
   box-shadow:
@@ -381,7 +381,7 @@ button {
     0 calc(var(--depth) + 5px) 12px -3px rgb(0 0 0 / 0.45);
 }
 
-:where(.btn, .nav__resume, .icon-btn, .filter button, .copy) {
+:where(.btn, .icon-btn, .filter button, .copy) {
   position: relative;
   transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
 }
@@ -390,20 +390,20 @@ button {
   --depth: 6px;
 }
 
-.btn--solid, .nav__resume, .filter button[aria-pressed="true"] {
+.btn--solid, .filter button[aria-pressed="true"] {
   --edge: var(--solid-edge);
   background: var(--solid-face);
 }
 
 /* The edge is clickable too, and the pointer never falls off a button that moves. */
-:where(.btn, .nav__resume, .icon-btn, .filter button, .copy, .to-top)::after {
+:where(.btn, .icon-btn, .filter button, .copy, .to-top)::after {
   content: "";
   position: absolute;
   inset: -1px -1px calc(var(--depth) * -1 - 1px);
 }
 
 @media (hover: hover) {
-  :where(.btn, .nav__resume, .icon-btn, .filter button, .copy, .to-top):hover {
+  :where(.btn, .icon-btn, .filter button, .copy, .to-top):hover {
     --depth: 6px;
     transform: translateY(-2px);
   }
@@ -413,7 +413,7 @@ button {
   }
 }
 
-:where(.btn, .nav__resume, .icon-btn, .filter button, .copy, .to-top):active {
+:where(.btn, .icon-btn, .filter button, .copy, .to-top):active {
   --depth: 1px;
   transform: translateY(3px);
 }
@@ -544,19 +544,6 @@ button {
   text-decoration: none;
 }
 
-.nav__resume {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.35rem 1rem;
-  border-radius: var(--radius);
-  color: var(--solid-ink);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
 /* The toggle shows the theme you would switch to. */
 [data-theme="dark"] .icon--moon,
 [data-theme="light"] .icon--sun,
@@ -617,11 +604,6 @@ html:not(.js) :is(#theme-toggle, #menu-toggle, .to-top, #copy-email, .demo, .fil
     line-height: 1.2;
   }
 
-  .nav__resume {
-    width: 100%;
-    margin-top: 1.5rem;
-  }
-
   html:not(.js) .header {
     position: static;
     height: auto;
@@ -642,13 +624,6 @@ html:not(.js) :is(#theme-toggle, #menu-toggle, .to-top, #copy-email, .demo, .fil
     display: flex;
     align-items: center;
     gap: clamp(0.9rem, 1.9vw, 1.75rem);
-  }
-
-  /* Between 60em and 70em there is only room for the links. The hero has the same button. */
-  .nav__resume {
-    display: none;
-    padding-inline: 0.875rem;
-    font-size: 0.9875rem;
   }
 
   .nav__list {
@@ -683,12 +658,6 @@ html:not(.js) :is(#theme-toggle, #menu-toggle, .to-top, #copy-email, .demo, .fil
   .nav__list a[aria-current]::after {
     opacity: 1;
     transform: none;
-  }
-}
-
-@media (min-width: 70em) {
-  .nav__resume {
-    display: inline-flex;
   }
 }
 
@@ -2289,17 +2258,16 @@ html:has(.viewer[open]) {
   .hero__intro { --pop-delay: 0.14s; }
   .hero__actions .btn { --pop-delay: 0.3s; }
   .hero__actions .btn:nth-child(2) { --pop-delay: 0.4s; }
-  .hero__actions .btn:nth-child(3) { --pop-delay: 0.5s; }
   .hero__links li { --pop-delay: 0.6s; }
   .hero__links li + li { --pop-delay: 0.7s; }
 
   /* The header pops in once, and its phone menu each time it opens. */
-  .brand__photo, .header .icon-btn, .menu-open .nav :is(li, .nav__resume), .viewer__image img {
+  .brand__photo, .header .icon-btn, .menu-open .nav li, .viewer__image img {
     animation: pop 0.5s var(--spring) backwards;
   }
 
   @media (min-width: 60em) {
-    .nav :is(li, .nav__resume) {
+    .nav li {
       animation: pop 0.5s var(--spring) backwards;
     }
   }
