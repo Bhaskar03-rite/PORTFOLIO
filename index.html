@@ -65,6 +65,9 @@
     <symbol id="i-mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#8f1e19"/><path d="M6 0h20L16 29z" fill="#f4eff0"/><path d="M13 3h6l-1.3 5.2h-3.4zM14.3 9.2h3.4L19 19.4 16 25l-3-5.6z" fill="#171218"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
@@ -101,6 +104,7 @@
           <li><a href="#certifications">Certifications</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
+        <a class="nav__resume" href="assets/documents/resume.pdf" download="Sangana_Venkata_Bhaskar_Reddy_Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Resume</a>
       </nav>
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme">
         <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
@@ -125,7 +129,7 @@
         <div class="hero__text">
           <h1 id="hero-name">Sangana Venkata <br>Bhaskar Reddy</h1>
           <p class="hero__role">Full-Stack Developer &amp; Product Engineer</p>
-          <p class="hero__intro">I build enterprise web applications end to end: Python and FastAPI on the backend, React and TypeScript on the frontend, and integrations with Microsoft 365, Azure and OpenAI.</p>
+          <p class="hero__intro">I build enterprise platforms end to end. My work so far includes <span class="nowrap">AI-powered</span> analysis of Oracle Cloud documentation, real-time meeting scheduling and email signature management for Microsoft 365.</p>
           <div class="hero__actions">
             <a class="btn btn--solid" href="#projects">View My Work</a>
             <a class="btn btn--glass" href="assets/documents/resume.pdf" download="Sangana_Venkata_Bhaskar_Reddy_Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download Resume</a>
@@ -212,7 +216,7 @@
                   <div>
                     <h4>Major contributions</h4>
                     <ul class="contributions">
-                      <li><a href="#project-oracle"><strong>Oracle Patch Analysis System</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><p>Architected the platform that compares Oracle Cloud module documentation across versions and classifies every change by impact.</p></li>
+                      <li><a href="#project-oracle"><strong>Oracle Patch Analysis System</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><p>Architected the platform that compares Oracle Cloud module documentation across versions and classifies the changes by impact.</p></li>
                       <li><a href="#project-scheduler"><strong>Advanced Meeting Scheduler</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><p>Replaced static time slots with an engine that generates real availability for product demo bookings.</p></li>
                       <li><a href="#project-signatures"><strong>RITE Signatures</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><p>Delivered company-wide email signature management for Microsoft 365, eliminating manual IT overhead.</p></li>
                     </ul>
@@ -231,6 +235,7 @@
     </section>
 
     <!-- ===== Skills =====
+         class="is-core" highlights the core stack.
          data-used lists the projects a skill was used in: oracle, scheduler, signatures. -->
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="wrap">
@@ -241,24 +246,24 @@
           <button type="button" aria-pressed="false" data-project="scheduler">Meeting Scheduler</button>
           <button type="button" aria-pressed="false" data-project="signatures">RITE Signatures</button>
         </div>
-        <p class="filter__status" id="skills-status" role="status">Pick a project to see the skills it used.</p>
+        <p class="filter__status" id="skills-status" role="status">My core stack is highlighted. Pick a project to see the skills it used.</p>
 
         <dl class="skills" id="skills-list">
           <div>
             <dt>Programming languages</dt>
-            <dd><ul class="chips"><li data-used="oracle scheduler signatures">Python</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li></ul></dd>
+            <dd><ul class="chips"><li class="is-core" data-used="oracle scheduler signatures">Python</li><li>JavaScript</li><li class="is-core">TypeScript</li><li>SQL</li></ul></dd>
           </div>
           <div>
             <dt>Frontend development</dt>
-            <dd><ul class="chips"><li data-used="oracle scheduler">React</li><li data-used="oracle">Vite</li><li>Bootstrap</li><li>Material-UI</li><li data-used="signatures">Office.js</li><li>HTML5</li><li>CSS3</li></ul></dd>
+            <dd><ul class="chips"><li class="is-core" data-used="oracle scheduler">React</li><li data-used="oracle">Vite</li><li>Bootstrap</li><li>Material-UI</li><li data-used="signatures">Office.js</li><li>HTML5</li><li>CSS3</li></ul></dd>
           </div>
           <div>
             <dt>Backend development</dt>
-            <dd><ul class="chips"><li data-used="oracle scheduler signatures">FastAPI</li><li data-used="scheduler">SQLAlchemy ORM</li><li>REST API design</li><li data-used="oracle">JWT authentication</li><li data-used="oracle scheduler">Background tasks</li><li data-used="oracle">CORS</li></ul></dd>
+            <dd><ul class="chips"><li class="is-core" data-used="oracle scheduler signatures">FastAPI</li><li data-used="scheduler">SQLAlchemy ORM</li><li>REST API design</li><li data-used="oracle">JWT authentication</li><li data-used="oracle scheduler">Background tasks</li><li data-used="oracle">CORS</li></ul></dd>
           </div>
           <div>
             <dt>Databases</dt>
-            <dd><ul class="chips"><li data-used="oracle scheduler">PostgreSQL (JSONB)</li><li>MySQL</li><li>psycopg2</li></ul></dd>
+            <dd><ul class="chips"><li class="is-core" data-used="oracle scheduler">PostgreSQL (JSONB)</li><li>MySQL</li><li>psycopg2</li></ul></dd>
           </div>
           <div>
             <dt>Cloud technologies</dt>
@@ -298,15 +303,18 @@
               <p class="tag">Featured project</p>
               <h3 id="oracle-title">Oracle Patch Analysis System</h3>
               <p class="project__lead">A full-stack platform that scrapes, compares and analyzes Oracle Cloud module documentation across versions, with <span class="nowrap">AI-powered</span> impact classification.</p>
-              <h4>My contributions</h4>
-              <ul class="bullets">
-                <li>Architected the full-stack platform for scraping, comparing and analyzing documentation across versions.</li>
-                <li>Built a parallel scraping engine (ThreadPoolExecutor) with intelligent caching, retry mechanisms and connection pooling.</li>
-                <li>Integrated DeepDiff with JSONB-backed PostgreSQL for granular comparison of API contracts and table structures.</li>
-                <li>Embedded OpenAI GPT to classify documentation changes automatically as High, Medium or Low impact.</li>
-                <li>Secured the backend with JWT authentication, role-based access control and CORS middleware, and added background task processing.</li>
-                <li>Delivered a React and Vite frontend with real-time dashboards, version comparison views and module-level filtering.</li>
-              </ul>
+              <p class="project__result"><strong>Result</strong> Documentation changes are classified as High, Medium or Low impact automatically.</p>
+              <details class="project__details" open>
+                <summary><h4>My contributions</h4><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                <ul class="bullets">
+                  <li>Architected the full-stack platform for scraping, comparing and analyzing documentation across versions.</li>
+                  <li>Built a parallel scraping engine (ThreadPoolExecutor) with intelligent caching, retry mechanisms and connection pooling.</li>
+                  <li>Integrated DeepDiff with JSONB-backed PostgreSQL for granular comparison of API contracts and table structures.</li>
+                  <li>Embedded OpenAI GPT to classify documentation changes automatically as High, Medium or Low impact.</li>
+                  <li>Secured the backend with JWT authentication, role-based access control and CORS middleware, and added background task processing.</li>
+                  <li>Delivered a React and Vite frontend with real-time dashboards, version comparison views and module-level filtering.</li>
+                </ul>
+              </details>
               <h4>Technologies used</h4>
               <ul class="chips"><li>Python</li><li>FastAPI</li><li>React</li><li>Vite</li><li>PostgreSQL</li><li>OpenAI API</li><li>DeepDiff</li><li>BeautifulSoup4</li><li>JWT</li></ul>
             </div>
@@ -344,6 +352,22 @@
           </article>
 
           <article class="project" id="project-scheduler" aria-labelledby="scheduler-title">
+            <div class="project__body">
+              <h3 id="scheduler-title">Advanced Meeting Scheduler Application</h3>
+              <p class="project__lead">An intelligent scheduling platform that generates availability in real time for product demo bookings.</p>
+              <p class="project__result"><strong>Result</strong> Static time slots gave way to live availability, with Teams meetings created automatically.</p>
+              <details class="project__details" open>
+                <summary><h4>My contributions</h4><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                <ul class="bullets">
+                  <li>Replaced static time-slot storage with a dynamic availability engine that factors in owner hours, live Outlook events and existing bookings.</li>
+                  <li>Integrated Microsoft Graph API for automated Teams meeting creation, Outlook calendar sync and iCalendar (.ics) confirmations.</li>
+                  <li>Modelled flexible many-to-many product-owner assignments with primary and secondary roles and two-tier product categorization.</li>
+                  <li>Built timezone-aware APIs with UTC storage, UUID identifiers, background task processing and comprehensive error handling.</li>
+                </ul>
+              </details>
+              <h4>Technologies used</h4>
+              <ul class="chips"><li>FastAPI</li><li>SQLAlchemy ORM</li><li>PostgreSQL</li><li>Microsoft Graph API</li><li>SMTP</li><li>React</li></ul>
+            </div>
             <figure class="demo stage" id="demo-slots">
               <div class="demo__panel glass">
                 <!-- Half-hour steps from 09:00 to 18:00, numbered 0 to 18. data-ranges is "start-end". -->
@@ -358,22 +382,26 @@
               </div>
               <figcaption>Simplified illustration with sample data. Switch a source off to see the open slots change.</figcaption>
             </figure>
-            <div class="project__body">
-              <h3 id="scheduler-title">Advanced Meeting Scheduler Application</h3>
-              <p class="project__lead">An intelligent scheduling platform that generates availability in real time for product demo bookings, replacing static slot storage.</p>
-              <h4>My contributions</h4>
-              <ul class="bullets">
-                <li>Replaced static time-slot storage with a dynamic availability engine that factors in owner hours, live Outlook events and existing bookings.</li>
-                <li>Integrated Microsoft Graph API for automated Teams meeting creation, Outlook calendar sync and iCalendar (.ics) confirmations.</li>
-                <li>Modelled flexible many-to-many product-owner assignments with primary and secondary roles and two-tier product categorization.</li>
-                <li>Built timezone-aware APIs with UTC storage, UUID identifiers, background task processing and comprehensive error handling.</li>
-              </ul>
-              <h4>Technologies used</h4>
-              <ul class="chips"><li>FastAPI</li><li>SQLAlchemy ORM</li><li>PostgreSQL</li><li>Microsoft Graph API</li><li>SMTP</li><li>React</li></ul>
-            </div>
           </article>
 
           <article class="project" id="project-signatures" aria-labelledby="signatures-title">
+            <div class="project__body">
+              <h3 id="signatures-title">RITE Signatures: M365 Signature Management Platform</h3>
+              <p class="project__lead">An end-to-end email signature management solution for enterprise Microsoft 365 environments.</p>
+              <p class="project__result"><strong>Result</strong> Company-wide signatures are standardized with no manual IT overhead.</p>
+              <details class="project__details" open>
+                <summary><h4>My contributions</h4><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                <ul class="bullets">
+                  <li>Delivered end-to-end signature management for enterprise M365: an admin dashboard plus a native Outlook add-in.</li>
+                  <li>Built a responsive admin dashboard with a real-time preview engine for designing templates and assigning them to each organizational group.</li>
+                  <li>Developed a FastAPI backend that uses Azure AD authentication and Microsoft Graph API to inject user data into templates dynamically.</li>
+                  <li>Architected dual deployment: an automated Exchange Online push through PowerShell and a client-side pull through the Outlook add-in (Office.js).</li>
+                  <li>Secured the platform with Azure Service Principals and eliminated manual IT overhead for company-wide email standardization.</li>
+                </ul>
+              </details>
+              <h4>Technologies used</h4>
+              <ul class="chips"><li>FastAPI</li><li>Office.js</li><li>Microsoft Graph API</li><li>PowerShell automation</li><li>Azure Active Directory</li></ul>
+            </div>
             <figure class="demo stage" id="demo-signature">
               <div class="demo__panel glass">
                 <div class="record">
@@ -389,20 +417,6 @@
               </div>
               <figcaption>Simplified illustration. Edit the directory details and the email signature updates as you type.</figcaption>
             </figure>
-            <div class="project__body">
-              <h3 id="signatures-title">RITE Signatures: M365 Signature Management Platform</h3>
-              <p class="project__lead">An end-to-end email signature management solution for enterprise Microsoft 365 environments.</p>
-              <h4>My contributions</h4>
-              <ul class="bullets">
-                <li>Delivered end-to-end signature management for enterprise M365: an admin dashboard plus a native Outlook add-in.</li>
-                <li>Built a responsive admin dashboard with a real-time preview engine for designing templates and assigning them to each organizational group.</li>
-                <li>Developed a FastAPI backend that uses Azure AD authentication and Microsoft Graph API to inject user data into templates dynamically.</li>
-                <li>Architected dual deployment: an automated Exchange Online push through PowerShell and a client-side pull through the Outlook add-in (Office.js).</li>
-                <li>Secured the platform with Azure Service Principals and eliminated manual IT overhead for company-wide email standardization.</li>
-              </ul>
-              <h4>Technologies used</h4>
-              <ul class="chips"><li>FastAPI</li><li>Office.js</li><li>Microsoft Graph API</li><li>PowerShell automation</li><li>Azure Active Directory</li></ul>
-            </div>
           </article>
         </div>
       </div>
@@ -450,6 +464,7 @@
             </li>
             <li><svg class="icon icon--fill" aria-hidden="true"><use href="#i-linkedin"/></svg><a href="https://www.linkedin.com/in/venkata-bhaskar-reddy-sangana" target="_blank" rel="me noopener">LinkedIn profile</a></li>
             <li><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg><a href="https://github.com/Bhaskar03-rite" target="_blank" rel="me noopener">GitHub profile</a></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><a href="assets/documents/resume.pdf" target="_blank" rel="noopener">View resume (PDF)</a></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Hyderabad, India</span></li>
           </ul>
         </div>
@@ -482,10 +497,12 @@
         <li><a href="https://github.com/Bhaskar03-rite" target="_blank" rel="me noopener">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/venkata-bhaskar-reddy-sangana" target="_blank" rel="me noopener">LinkedIn</a></li>
         <li><a href="mailto:svenkatabhaskarreddy@gmail.com">Email</a></li>
+        <li><a href="assets/documents/resume.pdf" download="Sangana_Venkata_Bhaskar_Reddy_Resume.pdf">Resume</a></li>
         <li><a href="#home">Back to top</a></li>
       </ul>
       <p class="footer__legal">© <span id="year">2026</span> Sangana Venkata Bhaskar Reddy</p>
     </div>
+    <a class="to-top" id="to-top" href="#home" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
   </footer>
 </body>
 </html>

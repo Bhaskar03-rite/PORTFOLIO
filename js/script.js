@@ -45,6 +45,25 @@
     update();
   }
 
+  // Shown after about one screen, and hidden again at the footer, which has its own link.
+  function setUpBackToTop() {
+    const link = $('#to-top');
+    let pastStart = false;
+    let atFooter = false;
+    const watch = (element, onChange) => new IntersectionObserver(([entry]) => {
+      onChange(entry.isIntersecting);
+      link.classList.toggle('is-shown', pastStart && !atFooter);
+    }).observe(element);
+    watch($('#home'), (isVisible) => { pastStart = !isVisible; });
+    watch($('.footer'), (isVisible) => { atFooter = isVisible; });
+    // Keyboard focus follows the page to the top.
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      window.scrollTo({ top: 0 });
+      $('#main').focus({ preventScroll: true });
+    });
+  }
+
   function setUpMenu() {
     const toggle = $('#menu-toggle');
     const nav = $('#nav');
@@ -129,6 +148,26 @@
         return isUsed;
       });
       status.textContent = project ? `${used.length} skills used in ${name}.` : intro;
+    });
+  }
+
+  /* ---------- Project details ---------- */
+
+  // The lists are open in the HTML, so they can be read without JavaScript.
+  // Phones start with them closed to keep the page short. Printing opens them all.
+  function setUpProjectDetails() {
+    const lists = $$('.project__details');
+    if (window.matchMedia('(max-width: 37.49em)').matches) {
+      lists.forEach((list) => { list.open = false; });
+    }
+    let closed = [];
+    window.addEventListener('beforeprint', () => {
+      closed = lists.filter((list) => !list.open);
+      closed.forEach((list) => { list.open = true; });
+    });
+    window.addEventListener('afterprint', () => {
+      closed.forEach((list) => { list.open = false; });
+      closed = [];
     });
   }
 
@@ -283,8 +322,8 @@
 
   // Each feature is independent: if one fails, the rest of the page keeps working.
   [
-    setUpTheme, setUpHeader, setUpMenu, setUpActiveLink, setUpDates, setUpSkillsFilter,
-    setUpDiffDemo, setUpSlotsDemo, setUpSignatureDemo, setUpCopyEmail, setUpContactForm,
+    setUpTheme, setUpHeader, setUpBackToTop, setUpMenu, setUpActiveLink, setUpDates, setUpSkillsFilter,
+    setUpProjectDetails, setUpDiffDemo, setUpSlotsDemo, setUpSignatureDemo, setUpCopyEmail, setUpContactForm,
   ].forEach((setUp) => {
     try {
       setUp();

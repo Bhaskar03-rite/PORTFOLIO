@@ -1,5 +1,5 @@
 /* Contents: fonts, tokens, base, shared pieces, header, hero, about, experience,
-   skills, projects, illustrations, education and certifications, contact, footer, motion.
+   skills, projects, illustrations, education and certifications, contact, footer, back to top, motion, print.
    Written mobile-first. The layout widens at 37.5em (600px) and 60em (960px). */
 
 /* ---------- Fonts ---------- */
@@ -35,7 +35,7 @@
 
   --nav-height: 4.25rem;
   --gutter: clamp(1.25rem, 5vw, 4rem);
-  --section: clamp(4rem, 10vw, 8rem);
+  --section: clamp(3.5rem, 8vw, 6.5rem);
   --radius: 0.5rem;
   --radius-large: 1rem;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -472,6 +472,20 @@ button {
   text-decoration: none;
 }
 
+.nav__resume {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius);
+  background: var(--solid);
+  color: var(--solid-ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 /* The toggle shows the theme you would switch to. */
 [data-theme="dark"] .icon--moon,
 [data-theme="light"] .icon--sun,
@@ -484,7 +498,7 @@ button {
   display: block;
 }
 
-html:not(.js) :is(#theme-toggle, #menu-toggle, #copy-email, .demo, .filter, .filter__status) {
+html:not(.js) :is(#theme-toggle, #menu-toggle, .to-top, #copy-email, .demo, .filter, .filter__status) {
   display: none;
 }
 
@@ -521,7 +535,7 @@ html:not(.js) :is(#theme-toggle, #menu-toggle, #copy-email, .demo, .filter, .fil
     transition-delay: 0s;
   }
 
-  .nav a {
+  .nav__list a {
     display: block;
     padding: 0.8rem 0;
     border-bottom: 1px solid var(--line);
@@ -530,6 +544,11 @@ html:not(.js) :is(#theme-toggle, #menu-toggle, #copy-email, .demo, .filter, .fil
     font-stretch: 80%;
     font-weight: 620;
     line-height: 1.2;
+  }
+
+  .nav__resume {
+    width: 100%;
+    margin-top: 1.5rem;
   }
 
   html:not(.js) .header {
@@ -549,7 +568,16 @@ html:not(.js) :is(#theme-toggle, #menu-toggle, #copy-email, .demo, .filter, .fil
   }
 
   .nav {
-    margin-right: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: clamp(0.9rem, 1.9vw, 1.75rem);
+  }
+
+  /* Between 60em and 70em there is only room for the links. The hero has the same button. */
+  .nav__resume {
+    display: none;
+    padding-inline: 0.875rem;
+    font-size: 0.9875rem;
   }
 
   .nav__list {
@@ -557,7 +585,7 @@ html:not(.js) :is(#theme-toggle, #menu-toggle, #copy-email, .demo, .filter, .fil
     gap: clamp(0.9rem, 1.9vw, 1.75rem);
   }
 
-  .nav a {
+  .nav__list a {
     position: relative;
     display: block;
     padding: 0.6rem 0;
@@ -565,7 +593,7 @@ html:not(.js) :is(#theme-toggle, #menu-toggle, #copy-email, .demo, .filter, .fil
     font-weight: 500;
   }
 
-  .nav a::after {
+  .nav__list a::after {
     content: "";
     position: absolute;
     inset: auto 0 0.3rem;
@@ -576,9 +604,15 @@ html:not(.js) :is(#theme-toggle, #menu-toggle, #copy-email, .demo, .filter, .fil
     transition: transform 0.35s var(--ease);
   }
 
-  .nav a:hover::after,
-  .nav a[aria-current]::after {
+  .nav__list a:hover::after,
+  .nav__list a[aria-current]::after {
     transform: none;
+  }
+}
+
+@media (min-width: 70em) {
+  .nav__resume {
+    display: inline-flex;
   }
 }
 
@@ -1148,6 +1182,12 @@ h1 {
   font-weight: 650;
 }
 
+.skills:not(.is-filtered) .is-core {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  font-weight: 650;
+}
+
 .skills.is-filtered li:not(.is-used) {
   border-style: dashed;
   color: var(--ink-soft);
@@ -1204,8 +1244,65 @@ h1 {
   line-height: 1.5;
 }
 
+.project__result {
+  margin-top: 1.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  line-height: 1.45;
+}
+
+.project__result strong {
+  display: block;
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
 .project h4 {
   margin: 1.75rem 0 0.85rem;
+}
+
+.project__details {
+  margin-top: 1rem;
+}
+
+.project__details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  list-style: none;
+}
+
+.project__details summary::-webkit-details-marker {
+  display: none;
+}
+
+.project__details summary h4 {
+  margin: 0;
+}
+
+.project__details summary:hover h4 {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.22em;
+}
+
+.project__details summary .icon {
+  color: var(--accent);
+  transition: transform 0.25s var(--ease);
+}
+
+.project__details[open] summary .icon {
+  transform: rotate(180deg);
+}
+
+.project__details .bullets {
+  margin-top: 0.4rem;
 }
 
 .project__links {
@@ -1916,6 +2013,43 @@ button.slots__row[aria-pressed="true"] .slots__name::before {
   }
 }
 
+/* ---------- Back to top ---------- */
+
+.to-top {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 0.75rem 1.75rem -0.75rem rgb(0 0 0 / 0.6);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition: opacity 0.2s, transform 0.3s var(--ease), visibility 0s 0.3s, border-color 0.2s;
+}
+
+.to-top.is-shown {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.to-top:hover {
+  border-color: var(--ink-soft);
+}
+
+.menu-open .to-top {
+  visibility: hidden;
+}
+
 /* ---------- Motion ----------
    Everything here is decoration: the page is complete without it. */
 
@@ -1958,8 +2092,18 @@ button.slots__row[aria-pressed="true"] .slots__name::before {
       animation-timeline: view();
       animation-range: entry 0% entry 75%;
     }
+  }
 
-
+  /* The timeline draws itself down to the start date while the job is read. */
+  @supports (animation-timeline: view()) {
+    @media (min-width: 60em) {
+      .job__when::after {
+        transform-origin: top;
+        animation: draw linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 55%;
+      }
+    }
   }
 
   ::view-transition-old(root),
@@ -1984,9 +2128,115 @@ button.slots__row[aria-pressed="true"] .slots__name::before {
   from { transform: translateY(3rem); }
 }
 
-
+@keyframes draw {
+  from { transform: scaleY(0); }
+}
 
 @keyframes pulse {
   from { opacity: 0.7; transform: scale(1); }
   70%, to { opacity: 0; transform: scale(2.8); }
+}
+
+/* ---------- Print ----------
+   Plain black text on white in either theme, without anything that needs a screen. */
+
+@media print {
+  :root[data-theme] {
+    color-scheme: light;
+    --ground: #fff;
+    --raised: #fff;
+    --card: #fff;
+    --line: #bbb;
+    --ink: #000;
+    --ink-soft: #333;
+    --accent: #98201a;
+    --stage-ink: #000;
+    --stage-ink-soft: #333;
+    --section: 1.25rem;
+    --gutter: 0rem;
+  }
+
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .skip-link, .header, .hero__photo, .hero::before, .hero__actions, .hero__links, .demo,
+  .filter, .filter__status, .form, .copy, .to-top, .footer, .pulse, .job__when, .tag,
+  .project__details summary .icon {
+    display: none !important;
+  }
+
+  .stage, .glass, .contact, [data-theme] .section {
+    --accent: #98201a;
+    --ink-soft: #333;
+    background: none;
+    box-shadow: none;
+    color: #000;
+  }
+
+  .hero, .project, .job__body {
+    overflow: visible;
+  }
+
+  [data-theme] .hero, .hero__grid.hero__grid.hero__grid {
+    display: block;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  [data-theme] .hero__text {
+    margin: 0;
+  }
+
+  h1 { font-size: 30pt; }
+  h2 { margin-bottom: 0.75rem; font-size: 20pt; }
+
+  .now {
+    width: auto;
+    margin-block: 1rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .job, .projects, .project.project, .about {
+    display: block;
+  }
+
+  .job__body, .project, .strengths li, .degree, .certs {
+    border: 0;
+    padding: 0;
+  }
+
+  .job__head, .job__content, .project__body {
+    padding: 0 0 0.75rem;
+  }
+
+  .chips { gap: 0.2rem 0.4rem; }
+  .chips li { padding: 0 0.4rem; }
+  .skills > div { padding-block: 0.4rem; }
+
+  h2, h3, h4 { break-after: avoid; }
+  li:not(.job), .facts div, .skills > div, .project__result { break-inside: avoid; }
+
+  .section__intro { margin: 0 0 1rem; }
+  .facts { margin-top: 1rem; }
+  .project + .project { margin-top: 1.25rem; }
+  .contact__list { gap: 0; margin-top: 0.75rem; }
+  .contact__list li { min-height: 0; font-size: 1rem; }
+  .certs li { padding-block: 0.5rem; }
+  .project__result { margin-top: 0.75rem; padding: 0; }
+  .project h4 { margin: 0.9rem 0 0.4rem; }
+
+  /* Browsers leave out backgrounds when printing, so the bullets are drawn with borders. */
+  .bullets li::before { border: 0.2rem solid var(--accent); }
+
+  *, *::before, *::after {
+    animation: none !important;
+  }
 }

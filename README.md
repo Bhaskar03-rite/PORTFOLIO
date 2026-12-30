@@ -11,8 +11,10 @@ My personal portfolio: a single-page website covering my experience, skills, pro
 - Dark theme by default, with a light theme that is remembered between visits
 - Responsive layout for phones, tablets and desktops
 - Small interactive illustrations that show the idea behind each project
-- A skills list that highlights what was used in each project
-- Resume download with a clear file name
+- A skills list that highlights the core stack, and what was used in each project
+- Resume within reach in the header, hero, contact section and footer
+- Project contributions that fold away, closed at first on phones
+- A clean black-on-white layout when the page is printed
 - Contact form that needs no server
 - Keyboard and screen reader support, and reduced motion for visitors who prefer it
 - Search and social sharing tags
@@ -36,7 +38,7 @@ My personal portfolio: a single-page website covering my experience, skills, pro
 ├── css/style.css                  All styles; colours are at the top
 ├── js/
 │   ├── theme.js                   Applies the saved theme before the page appears
-│   └── script.js                  Menu, theme toggle, illustrations, contact form
+│   └── script.js                  Menu, theme toggle, project details, illustrations, contact form
 ├── assets/
 │   ├── documents/resume.pdf       The file behind "Download Resume"
 │   ├── fonts/                     Instrument Sans and its license
@@ -134,7 +136,7 @@ Everything is in `index.html`, in sections marked with comments such as `<!-- ==
 | Add a job | Copy the `<li class="job job--current">` block, remove `job--current`, and edit it |
 | Add a project | Copy an `<article class="project">` block and give it new `id` values |
 | Link a repository or demo | Follow the comment at the start of the Projects section |
-| Add a skill | Add an `<li>` in the right category. `data-used` lists the projects that used it |
+| Add a skill | Add an `<li>` in the right category. `data-used` lists the projects that used it, and `class="is-core"` highlights it as core stack |
 | Colours | Edit the variables at the top of `css/style.css` |
 
 Time in the current job and the copyright year update by themselves.
