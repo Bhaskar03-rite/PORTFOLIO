@@ -12,6 +12,7 @@ My personal portfolio: a single-page website covering my experience, skills, pro
 - Responsive layout for phones, tablets and desktops
 - Small interactive illustrations that show the idea behind each project
 - A skills list that highlights the core stack, and what was used in each project
+- Certificates that open in a viewer when clicked
 - Resume within reach in the header, hero, contact section and footer
 - Project contributions that fold away, closed at first on phones
 - A clean black-on-white layout when the page is printed
@@ -45,6 +46,7 @@ My personal portfolio: a single-page website covering my experience, skills, pro
 │   ├── icons/                     Browser tab and home screen icons
 │   └── images/
 │       ├── profile.jpg            Portrait
+│       ├── certificates/          Certificate images opened from the Certifications section
 │       ├── avatar.jpg             Small face crop next to the name in the header
 │       └── og-image.jpg           Preview shown when the link is shared
 ├── .github/workflows/deploy.yml   Publishes the site
@@ -139,6 +141,7 @@ Everything is in `index.html`, in sections marked with comments such as `<!-- ==
 | Add a job | Copy the `<li class="job job--current">` block, remove `job--current`, and edit it |
 | Add a project | Copy an `<article class="project">` block and give it new `id` values |
 | Link a repository or demo | Follow the comment at the start of the Projects section |
+| Add a certificate | Save the image in `assets/images/certificates/`, copy an `<li>` in `<ul class="certs">`, and set its link, `data-width` and `data-height` |
 | Add a skill | Add an `<li>` in the right category. `data-used` lists the projects that used it, and `class="is-core"` highlights it as core stack |
 | Colours | Edit the variables at the top of `css/style.css` |
 

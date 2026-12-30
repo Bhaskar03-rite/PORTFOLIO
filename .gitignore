@@ -4,6 +4,12 @@
 *.doc
 /profile-photo-github.jpg
 
+# Original certificates. The phone photo has a GPS location stored inside it.
+# The site uses the cropped copies in assets/images/certificates/.
+/*.HEIC
+/*.JPG
+/*.pdf
+
 # Output of the deploy workflow
 _site/
 

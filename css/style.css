@@ -1,5 +1,5 @@
 /* Contents: fonts, tokens, base, shared pieces, header, hero, about, experience,
-   skills, projects, illustrations, education and certifications, contact, footer, back to top, motion, print.
+   skills, projects, illustrations, education and certifications, certificate viewer, contact, footer, back to top, motion, print.
    Written mobile-first. The layout widens at 37.5em (600px) and 60em (960px). */
 
 /* ---------- Fonts ---------- */
@@ -428,8 +428,8 @@ button {
   transform: translateY(3px);
 }
 
-/* Cards share the buttons' solid edge, but they never press down: there is nothing to click. */
-.strengths li, .job__body, .project, .degree, .certs li {
+/* Cards share the buttons' solid edge. Only the certificates press down, because only they open something. */
+.strengths li, .job__body, .project, .degree, .certs a {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.12),
     0 6px 0 var(--edge),
@@ -438,11 +438,11 @@ button {
 
 @media (hover: hover) {
   /* "translate" leaves "transform" free for the scroll animation. */
-  .strengths li, .degree, .certs li {
+  .strengths li, .degree, .certs a {
     transition: translate 0.2s var(--ease), box-shadow 0.2s var(--ease);
   }
 
-  :is(.strengths li, .degree, .certs li):hover {
+  :is(.strengths li, .degree, .certs a):hover {
     translate: 0 -3px;
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.12),
@@ -1781,7 +1781,7 @@ button.slots__row[aria-pressed="true"] .slots__name::before {
 }
 
 .degree,
-.certs li {
+.certs a {
   border: 1px solid var(--line);
   border-radius: var(--radius-large);
   background: var(--card);
@@ -1835,15 +1835,45 @@ button.slots__row[aria-pressed="true"] .slots__name::before {
 
 .certs li {
   display: grid;
-  grid-template-columns: auto 1fr;
+}
+
+.certs a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-content: center;
   align-items: center;
   column-gap: 1.125rem;
   padding: 1rem clamp(1.125rem, 3vw, 1.75rem);
+  text-decoration: none;
 }
 
-.certs .icon {
-  grid-row: span 2;
+/* These cards open a certificate, so unlike the others they press down. */
+.certs a:active {
+  translate: 0 4px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 2px 0 var(--edge);
+}
+
+.certs a > .icon {
+  grid-row: 1 / span 2;
+}
+
+.certs p {
+  grid-column: 2;
+}
+
+.certs__view {
+  display: inline-flex;
+  grid-area: 1 / 3 / span 2;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.certs .certs__view .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  stroke-width: 2;
 }
 
 .certs h3 {
@@ -1853,16 +1883,6 @@ button.slots__row[aria-pressed="true"] .slots__name::before {
 .certs p {
   color: var(--ink-soft);
   font-size: 0.9375rem;
-}
-
-@media (min-width: 37.5em) {
-  .certs li {
-    grid-template-columns: auto 1fr auto;
-  }
-
-  .certs .icon {
-    grid-row: auto;
-  }
 }
 
 @media (min-width: 60em) {
@@ -1880,6 +1900,78 @@ button.slots__row[aria-pressed="true"] .slots__name::before {
   .certs {
     flex: 1;
   }
+}
+
+/* ---------- Certificate viewer ---------- */
+
+.viewer {
+  width: fit-content;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-large);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 6px 0 var(--edge), 0 2rem 4rem rgb(0 0 0 / 0.6);
+}
+
+.viewer::backdrop {
+  background: rgb(8 3 4 / 0.82);
+}
+
+html:has(.viewer[open]) {
+  overflow: hidden;
+}
+
+.viewer__bar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--card);
+}
+
+.viewer h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.125rem;
+  font-stretch: 92%;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.viewer__full {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.viewer__image {
+  padding: 0 1rem 1rem;
+}
+
+/* As large as fits on the screen, without stretching past its real size. */
+.viewer__image img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 8.5rem);
+  max-height: calc(100dvh - 8.5rem);
+  margin-inline: auto;
+  border-radius: 0.25rem;
+  background: #fff;
 }
 
 /* ---------- Contact ---------- */
@@ -2216,7 +2308,7 @@ button.slots__row[aria-pressed="true"] .slots__name::before {
 
   .skip-link, .header, .hero__photo, .hero::before, .hero__actions, .hero__links, .demo,
   .filter, .filter__status, .form, .copy, .to-top, .footer, .pulse, .job__when, .tag,
-  .project__details summary .icon {
+  .project__details summary .icon, .certs__view, .viewer {
     display: none !important;
   }
 
@@ -2257,7 +2349,7 @@ button.slots__row[aria-pressed="true"] .slots__name::before {
     display: block;
   }
 
-  .job__body, .project, .strengths li, .degree, .certs li {
+  .job__body, .project, .strengths li, .degree, .certs a {
     border: 0;
     padding: 0;
     box-shadow: none;

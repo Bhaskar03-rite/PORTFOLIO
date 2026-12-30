@@ -246,6 +246,34 @@
     bind($('#sig-title'), 'title');
   }
 
+  /* ---------- Certificates ---------- */
+
+  // Without JavaScript, or when opened in a new tab, the links go straight to the image.
+  function setUpCertificates() {
+    const viewer = $('#viewer');
+    const frame = $('.viewer__image', viewer);
+    if (!viewer.showModal) return;
+
+    $$('#certs a').forEach((link) => link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      const title = $('h3', link).textContent;
+      const image = new Image(link.dataset.width, link.dataset.height);
+      image.alt = `${title} certificate, issued by ${$('p', link).textContent} to Sangana Venkata Bhaskar Reddy`;
+      image.src = link.href;
+      image.addEventListener('error', () => frame.replaceChildren('This certificate could not be loaded. Please try again.'));
+      $('h2', viewer).textContent = title;
+      $('.viewer__full', viewer).href = link.href;
+      frame.replaceChildren(image);
+      viewer.showModal();
+    }));
+
+    // The dark area around the certificate closes it too. Escape is built into <dialog>.
+    viewer.addEventListener('click', (event) => {
+      if (event.target === viewer || event.target.closest('button')) viewer.close();
+    });
+  }
+
   /* ---------- Contact ---------- */
 
   function setUpCopyEmail() {
@@ -323,7 +351,7 @@
   // Each feature is independent: if one fails, the rest of the page keeps working.
   [
     setUpTheme, setUpHeader, setUpBackToTop, setUpMenu, setUpActiveLink, setUpDates, setUpSkillsFilter,
-    setUpProjectDetails, setUpDiffDemo, setUpSlotsDemo, setUpSignatureDemo, setUpCopyEmail, setUpContactForm,
+    setUpProjectDetails, setUpDiffDemo, setUpSlotsDemo, setUpSignatureDemo, setUpCertificates, setUpCopyEmail, setUpContactForm,
   ].forEach((setUp) => {
     try {
       setUp();

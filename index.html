@@ -438,11 +438,12 @@
 
         <section id="certifications" aria-labelledby="certifications-title">
           <h2 id="certifications-title">Certifications</h2>
-          <ul class="certs">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg><h3>Oracle AI Studio Certification</h3></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg><h3>Data Analytics</h3><p>CEDLEARN</p></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg><h3>Machine Learning with Python</h3><p>COINCENT</p></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg><h3>Fusion 360</h3><p>INTERNSHALA</p></li>
+          <!-- Each link opens the certificate image. script.js shows it in the viewer near the end of this file. -->
+          <ul class="certs" id="certs">
+            <li><a href="assets/images/certificates/oracle-ai-studio.jpg" data-width="1600" data-height="1134"><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg><h3>Oracle AI Studio Certification</h3><p>Oracle University</p><span class="certs__view">View<span class="sr-only"> certificate</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span></a></li>
+            <li><a href="assets/images/certificates/data-analytics.jpg" data-width="1200" data-height="1697"><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg><h3>Data Analytics</h3><p>CEDLEARN</p><span class="certs__view">View<span class="sr-only"> certificate</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span></a></li>
+            <li><a href="assets/images/certificates/machine-learning.jpg" data-width="866" data-height="612"><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg><h3>Machine Learning with Python</h3><p>COINCENT</p><span class="certs__view">View<span class="sr-only"> certificate</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span></a></li>
+            <li><a href="assets/images/certificates/fusion-360.jpg" data-width="1400" data-height="1020"><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg><h3>Fusion 360</h3><p>INTERNSHALA</p><span class="certs__view">View<span class="sr-only"> certificate</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span></a></li>
           </ul>
         </section>
       </div>
@@ -483,6 +484,16 @@
       </div>
     </section>
   </main>
+
+  <!-- ===== Certificate viewer ===== -->
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer__bar">
+      <h2 id="viewer-title"></h2>
+      <a class="viewer__full" target="_blank" rel="noopener">Full size<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+      <button class="icon-btn" type="button" aria-label="Close certificate"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="viewer__image"></div>
+  </dialog>
 
   <!-- ===== Footer ===== -->
   <footer class="footer">
