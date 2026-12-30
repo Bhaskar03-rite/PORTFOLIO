@@ -53,6 +53,13 @@ jobs:
           done
           exit $missing
 
+      # Browsers keep files for 10 minutes. A new address for each version means a visitor
+      # never gets the new page together with the old styles or scripts.
+      - name: Add the version to the style and script links
+        run: |
+          sed -i.bak -E "s#(href|src)=\"((css|js)/[^\"?]+)\"#\1=\"\2?v=${GITHUB_SHA::8}\"#g" _site/index.html
+          rm _site/index.html.bak
+
       - name: Upload the site
         uses: actions/upload-pages-artifact@v5
         with:

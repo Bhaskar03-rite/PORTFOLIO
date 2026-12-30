@@ -127,7 +127,12 @@
         <div class="hero__text">
           <h1 id="hero-name">Sangana Venkata <br>Bhaskar Reddy</h1>
           <p class="hero__role">Full-Stack Developer &amp; Product Engineer</p>
-          <p class="hero__intro">I build enterprise platforms end to end. My work so far includes <span class="nowrap">AI-powered</span> analysis of Oracle Cloud documentation, real-time meeting scheduling and email signature management for Microsoft 365.</p>
+          <!-- Live text: script.js types each phrase in data-phrases, separated by "|". Keep them short enough for a phone. -->
+          <div class="live" id="live" data-phrases="enterprise platforms end to end|Python and FastAPI backends|React and TypeScript frontends|Microsoft 365 integrations|AI-powered automation">
+            <p class="live__static">I build enterprise platforms end to end.</p>
+            <p class="live__typed" aria-hidden="true" hidden>I build <span class="live__phrase"><span id="live-text"></span><span class="live__caret"></span></span></p>
+          </div>
+          <p class="hero__intro">My work so far includes <span class="nowrap">AI-powered</span> analysis of Oracle Cloud documentation, real-time meeting scheduling and email signature management for Microsoft 365.</p>
           <div class="hero__actions">
             <a class="btn btn--solid" href="#projects">View My Work</a>
             <a class="btn btn--glass" href="assets/documents/resume.pdf" download="Sangana_Venkata_Bhaskar_Reddy_Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download Resume</a>
@@ -420,34 +425,37 @@
       </div>
     </section>
 
-    <!-- ===== Education and certifications ===== -->
-    <div class="section">
-      <div class="wrap credentials">
-        <section id="education" aria-labelledby="education-title">
-          <h2 id="education-title">Education</h2>
-          <article class="degree">
-            <svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg>
+    <!-- ===== Education ===== -->
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="wrap">
+        <h2 id="education-title">Education</h2>
+        <article class="degree">
+          <svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg>
+          <div>
             <h3>B.Tech in Mechanical Engineering</h3>
             <p>MIC College of Technology<br>Andhra Pradesh, India</p>
-            <dl class="degree__facts">
-              <div><dt>Graduated</dt><dd>2024</dd></div>
-              <div><dt>CGPA</dt><dd>7.30</dd></div>
-            </dl>
-          </article>
-        </section>
-
-        <section id="certifications" aria-labelledby="certifications-title">
-          <h2 id="certifications-title">Certifications</h2>
-          <!-- Each link opens the certificate image. script.js shows it in the viewer near the end of this file. -->
-          <ul class="certs" id="certs">
-            <li><a href="assets/images/certificates/oracle-ai-studio.jpg" data-width="1600" data-height="1134"><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg><h3>Oracle AI Studio Certification</h3><p>Oracle University</p><span class="certs__view">View<span class="sr-only"> certificate</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span></a></li>
-            <li><a href="assets/images/certificates/data-analytics.jpg" data-width="1200" data-height="1697"><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg><h3>Data Analytics</h3><p>CEDLEARN</p><span class="certs__view">View<span class="sr-only"> certificate</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span></a></li>
-            <li><a href="assets/images/certificates/machine-learning.jpg" data-width="866" data-height="612"><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg><h3>Machine Learning with Python</h3><p>COINCENT</p><span class="certs__view">View<span class="sr-only"> certificate</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span></a></li>
-            <li><a href="assets/images/certificates/fusion-360.jpg" data-width="1400" data-height="1020"><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg><h3>Fusion 360</h3><p>INTERNSHALA</p><span class="certs__view">View<span class="sr-only"> certificate</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span></a></li>
-          </ul>
-        </section>
+          </div>
+          <dl class="degree__facts">
+            <div><dt>Graduated</dt><dd>2024</dd></div>
+            <div><dt>CGPA</dt><dd>7.30</dd></div>
+          </dl>
+        </article>
       </div>
-    </div>
+    </section>
+
+    <!-- ===== Certifications ===== -->
+    <section class="section section--raised" id="certifications" aria-labelledby="certifications-title">
+      <div class="wrap">
+        <h2 id="certifications-title">Certifications</h2>
+        <!-- Each link opens the certificate image. script.js shows it in the viewer near the end of this file. -->
+        <ul class="certs" id="certs">
+          <li><a href="assets/images/certificates/oracle-ai-studio.jpg" data-width="1600" data-height="1134"><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg><h3>Oracle AI Studio Certification</h3><p>Oracle University</p><span class="certs__view">View<span class="sr-only"> certificate</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span></a></li>
+          <li><a href="assets/images/certificates/data-analytics.jpg" data-width="1200" data-height="1697"><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg><h3>Data Analytics</h3><p>CEDLEARN</p><span class="certs__view">View<span class="sr-only"> certificate</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span></a></li>
+          <li><a href="assets/images/certificates/machine-learning.jpg" data-width="866" data-height="612"><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg><h3>Machine Learning with Python</h3><p>COINCENT</p><span class="certs__view">View<span class="sr-only"> certificate</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span></a></li>
+          <li><a href="assets/images/certificates/fusion-360.jpg" data-width="1400" data-height="1020"><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg><h3>Fusion 360</h3><p>INTERNSHALA</p><span class="certs__view">View<span class="sr-only"> certificate</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span></a></li>
+        </ul>
+      </div>
+    </section>
 
     <!-- ===== Contact ===== -->
     <section class="contact stage" id="contact" aria-labelledby="contact-title">

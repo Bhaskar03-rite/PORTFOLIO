@@ -107,6 +107,185 @@
     links.forEach((link, id) => observer.observe(document.getElementById(id)));
   }
 
+  /* ---------- Live text ---------- */
+
+  // Types and deletes each phrase in turn. The plain sentence in the HTML stays for screen
+  // readers, printing, reduced motion and visitors without JavaScript.
+  function setUpLiveText() {
+    if (reducedMotion.matches) return;
+    const live = $('#live');
+    const output = $('#live-text');
+    const phrases = live.dataset.phrases.split('|');
+    let phrase = 0;
+    let length = phrases[0].length; // The first phrase is already "typed", so nothing jumps on load.
+    let deleting = true;
+    let inView = true;
+    let timer;
+
+    const run = (delay) => {
+      clearTimeout(timer);
+      if (inView) timer = setTimeout(step, delay);
+    };
+
+    function step() {
+      length += deleting ? -1 : 1;
+      output.textContent = phrases[phrase].slice(0, length);
+      if (deleting && length === 0) {
+        deleting = false;
+        phrase = (phrase + 1) % phrases.length;
+        run(350);
+      } else if (!deleting && length === phrases[phrase].length) {
+        deleting = true;
+        run(2200);
+      } else {
+        run(deleting ? 28 : 65);
+      }
+    }
+
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      run(600);
+    }).observe(live);
+
+    output.textContent = phrases[0];
+    $('.live__typed', live).hidden = false;
+    live.classList.add('is-typing');
+    run(2600);
+  }
+
+  // Each section comes alive as it is scrolled into view: headings appear letter by letter, other
+  // text word by word, and cards, buttons, icons and images pop in. It plays again each time a
+  // visitor comes back. The hero's first appearance is in style.css, so it never waits for this.
+  function setUpSections() {
+    if (reducedMotion.matches) return;
+    const LETTER = 45; // milliseconds between letters in a heading
+    const WORD = 28;
+    const LONGEST = 900; // long paragraphs speed up to finish within this time
+    const FADE = 300; // matches the "appear" animation in style.css
+    const POP = 500; // matches the "pop" animation in style.css
+    const sections = '.hero, .section, .contact, .footer';
+    const pops = [
+      '.hero__photo img', 'h1', '.live', '.btn', '.hero__links li', '.now', '.hero__stack div',
+      '.facts div', '.strengths li', '.job__body', '.chips li', '.filter button', '.skills > div',
+      '.project', '.tag', '.project__result', '.flow li', '.demo__panel', '.diff tr', '.slots__row',
+      '.record input', '.signature', '.degree', '.certs a', '.copy', '.form', '.form__field',
+      '.footer__links li', '.icon:not(.to-top *)',
+    ].join();
+    const textBlocks = 'h2, h3, h4, p, li, dt, dd, figcaption';
+    const skip = '.live, .chips, .demo__panel, .form, .filter, .copy, .sr-only, [role="status"]';
+    const waiting = new Set(); // blocks that are hidden until they are scrolled into view
+    const timers = new Map();
+    let held = null; // the section a clicked link is scrolling to
+
+    // The text that belongs to this block itself, not to another block inside it.
+    const textNodes = (block) => {
+      const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const parent = node.parentElement;
+        if (node.data.trim() && parent.closest(textBlocks) === block && !parent.closest(skip)) nodes.push(node);
+      }
+      return nodes;
+    };
+
+    const restore = (block) => {
+      clearTimeout(timers.get(block));
+      block.classList.remove('is-live', 'is-waiting', 'is-popping');
+      $$('.word', block).forEach((word) => {
+        if (word.closest(textBlocks) === block) word.replaceWith(word.textContent);
+      });
+      block.normalize();
+    };
+
+    const hide = (block) => {
+      if (waiting.has(block)) return;
+      restore(block);
+      textNodes(block).forEach((node) => {
+        const parts = block.matches('h2') ? [...node.data] : node.data.split(/(\s+)/);
+        node.replaceWith(...parts.filter(Boolean).map((part) => {
+          if (!part.trim()) return part;
+          const word = document.createElement('span');
+          word.className = 'word';
+          word.textContent = part;
+          return word;
+        }));
+      });
+      block.classList.toggle('is-waiting', block.matches(pops));
+      waiting.add(block);
+    };
+
+    const play = (block, wait) => {
+      waiting.delete(block);
+      const words = $$('.word', block).filter((word) => word.closest(textBlocks) === block);
+      const step = block.matches('h2') ? LETTER : Math.min(WORD, LONGEST / words.length);
+      words.forEach((word, index) => word.style.setProperty('--delay', `${Math.round(wait + index * step)}ms`));
+      block.style.setProperty('--pop-delay', `${wait}ms`);
+      block.classList.toggle('is-live', words.length > 0);
+      block.classList.toggle('is-popping', block.matches(pops));
+      block.classList.remove('is-waiting');
+      timers.set(block, setTimeout(() => restore(block), wait + Math.max(words.length * step + FADE, POP) + 50));
+    };
+
+    const playArrivals = (entries) => {
+      const ready = ({ isIntersecting, target }) => isIntersecting && waiting.has(target) && !held?.contains(target);
+      entries.filter(ready).forEach(({ target }, index) => {
+        play(target, Math.min(index * 30, 600)); // what arrives together starts from the top
+      });
+    };
+    const blockObserver = new IntersectionObserver(playArrivals, { rootMargin: '0px 0px -6% 0px' });
+    // The page ends at the footer, so its last line may never rise above that margin.
+    const footerObserver = new IntersectionObserver(playArrivals);
+    const observerOf = (block) => (block.closest('.footer') ? footerObserver : blockObserver);
+
+    const blocksIn = new Map();
+    const reset = (section) => {
+      section.classList.add('has-played'); // ends the hero's first appearance
+      blocksIn.get(section).forEach(hide);
+    };
+    // A section resets only once all of it is off the screen, never while it can be read.
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.filter((entry) => !entry.isIntersecting).forEach(({ target }) => reset(target));
+    });
+
+    $$(sections).forEach((section) => {
+      const blocks = $$(`${textBlocks}, ${pops}`, section).filter((block) => block.matches(pops) || textNodes(block).length);
+      blocksIn.set(section, blocks);
+      if (!section.matches('.hero')) reset(section);
+      blocks.forEach((block) => observerOf(block).observe(block));
+      sectionObserver.observe(section);
+    });
+
+    // A menu link always plays its section, even one that is already on the screen. It
+    // waits for the page to stop, or it would be finished before the visitor arrives.
+    let arrival;
+    const waitForArrival = (lastY = window.scrollY, checksLeft = 4) => {
+      clearTimeout(arrival);
+      arrival = setTimeout(() => {
+        const hasMoved = window.scrollY !== lastY;
+        // The first checks allow for the moment before scrolling starts.
+        if (hasMoved || checksLeft > 1) {
+          waitForArrival(window.scrollY, hasMoved ? 2 : checksLeft - 1);
+          return;
+        }
+        held = null;
+        waiting.forEach((block) => { // observing again reports what is on the screen now
+          observerOf(block).unobserve(block);
+          observerOf(block).observe(block);
+        });
+      }, 80);
+    };
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      const section = document.getElementById(link.hash.slice(1))?.closest(sections);
+      if (!section) return;
+      held = section;
+      reset(section);
+      waitForArrival();
+    });
+  }
+
   /* ---------- Dates ---------- */
 
   // Counts both the first and the current month, the way LinkedIn does.
@@ -350,8 +529,9 @@
 
   // Each feature is independent: if one fails, the rest of the page keeps working.
   [
-    setUpTheme, setUpHeader, setUpBackToTop, setUpMenu, setUpActiveLink, setUpDates, setUpSkillsFilter,
+    setUpTheme, setUpHeader, setUpBackToTop, setUpMenu, setUpActiveLink, setUpLiveText, setUpDates, setUpSkillsFilter,
     setUpProjectDetails, setUpDiffDemo, setUpSlotsDemo, setUpSignatureDemo, setUpCertificates, setUpCopyEmail, setUpContactForm,
+    setUpSections, // last, so it wraps the finished text
   ].forEach((setUp) => {
     try {
       setUp();

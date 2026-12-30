@@ -12,6 +12,7 @@ My personal portfolio: a single-page website covering my experience, skills, pro
 - Responsive layout for phones, tablets and desktops
 - Small interactive illustrations that show the idea behind each project
 - A skills list that highlights the core stack, and what was used in each project
+- Live typing text in the hero, and sections whose text, buttons, icons and cards animate in on every visit
 - Certificates that open in a viewer when clicked
 - Resume within reach in the header, hero, contact section and footer
 - Project contributions that fold away, closed at first on phones
@@ -38,7 +39,7 @@ My personal portfolio: a single-page website covering my experience, skills, pro
 ├── index.html                     All page content
 ├── css/style.css                  All styles; colours are at the top
 ├── js/
-│   ├── theme.js                   Applies the saved theme before the page appears
+│   ├── theme.js                   Applies the saved theme, and starts a refresh at the top
 │   └── script.js                  Menu, theme toggle, project details, illustrations, contact form
 ├── assets/
 │   ├── documents/resume.pdf       The file behind "Download Resume"
@@ -141,6 +142,7 @@ Everything is in `index.html`, in sections marked with comments such as `<!-- ==
 | Add a job | Copy the `<li class="job job--current">` block, remove `job--current`, and edit it |
 | Add a project | Copy an `<article class="project">` block and give it new `id` values |
 | Link a repository or demo | Follow the comment at the start of the Projects section |
+| Live typing text | Edit `data-phrases` under "Hero", with a vertical bar between phrases, and the plain sentence below it |
 | Add a certificate | Save the image in `assets/images/certificates/`, copy an `<li>` in `<ul class="certs">`, and set its link, `data-width` and `data-height` |
 | Add a skill | Add an `<li>` in the right category. `data-used` lists the projects that used it, and `class="is-core"` highlights it as core stack |
 | Colours | Edit the variables at the top of `css/style.css` |
