@@ -1287,7 +1287,7 @@ h1 {
 
 .projects {
   display: grid;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 .project {
@@ -1305,10 +1305,6 @@ h1 {
 }
 
 .project h3 {
-  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
-}
-
-.project--featured h3 {
   font-size: clamp(1.75rem, 3.8vw, 2.75rem);
   font-stretch: 84%;
   line-height: 1.05;
@@ -1401,22 +1397,9 @@ h1 {
 }
 
 @media (min-width: 60em) {
-  .projects {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .project--featured {
+  .project {
     display: grid;
-    grid-column: 1 / -1;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  }
-
-  /* The two cards share their row heights, so the titles line up. */
-  .project:not(.project--featured) {
-    display: grid;
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-    gap: 0;
   }
 }
 
