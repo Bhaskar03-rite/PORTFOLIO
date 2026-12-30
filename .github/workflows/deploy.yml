@@ -1,0 +1,63 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # adds a "Run workflow" button to the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time, and never cancel one that is already running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      # Fails with "Get Pages site failed" until Settings > Pages > Source is set to "GitHub Actions".
+      - name: Read the Pages settings
+        id: pages
+        uses: actions/configure-pages@v6
+
+      # Only these files are published. The full URLs in the search and social tags are
+      # pointed at wherever this repository is hosted, including a /repository-name/ address.
+      - name: Collect the site files
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          mkdir _site
+          cp -R index.html robots.txt sitemap.xml css js assets _site/
+          sed -i.bak "s#https://bhaskar03-rite.github.io/PORTFOLIO/#${BASE_URL%/}/#g" _site/index.html _site/robots.txt _site/sitemap.xml
+          rm _site/*.bak
+
+      - name: Check that every local file the page uses exists
+        working-directory: _site
+        run: |
+          missing=0
+          for file in $(grep -oE '(src|href)="[^"#]+"' index.html | cut -d '"' -f 2 | grep -vE '^(https?|mailto|tel|data):' | sort -u); do
+            if [ ! -f "$file" ]; then
+              echo "::error file=index.html::Not found: $file (upper and lower case must match exactly)"
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

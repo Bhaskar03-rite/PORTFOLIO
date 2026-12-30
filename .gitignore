@@ -1,0 +1,13 @@
+# Originals that stay on this computer. The Word resume contains private details,
+# so it must never be published. The site uses the copies in assets/.
+*.docx
+*.doc
+/profile-photo-github.jpg
+
+# Output of the deploy workflow
+_site/
+
+# System and editor files
+.DS_Store
+.vscode/
+.idea/
